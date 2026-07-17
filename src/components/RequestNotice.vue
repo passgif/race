@@ -5,4 +5,8 @@ function show(event: Event) { message.value = (event as CustomEvent<string>).det
 onMounted(() => window.addEventListener('http-error', show))
 onBeforeUnmount(() => { window.removeEventListener('http-error', show); window.clearTimeout(timer) })
 </script>
-<template><Transition name="notice"><div v-if="message" class="request-notice"><span>!</span>{{ message }}</div></Transition></template>
+<template>
+    <Transition name="notice">
+        <div v-if="message" class="request-notice"><span>!</span>{{ message }}</div>
+    </Transition>
+</template>
